@@ -24,7 +24,7 @@ class BasePlot:
         self.colours = []
         self.markers = []
         self.linestyles = []
-
+        
     def add_dataset(self, x, y, label = None, colour = None, marker = None, linestyle = None):
 
         if len(x) != len(y):
@@ -66,6 +66,9 @@ class BasePlot:
             kwargs['bbox_to_anchor'] = (bbox_x, bbox_y)
 
         self.ax.legend(**kwargs)
+
+    def title(self, title, y = 1.05):
+        self.ax.set_title(title, fontsize=self.font_big, y=y)
 
     def show(self):
         plt.show()
